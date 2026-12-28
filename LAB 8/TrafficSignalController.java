@@ -47,6 +47,10 @@ class SignalController {
             notifyAll();
         }
     }
+
+    public synchronized boolean isFinished() {
+        return redCount >= totalCycles;
+    }
 }
 
 class SignalThread extends Thread {

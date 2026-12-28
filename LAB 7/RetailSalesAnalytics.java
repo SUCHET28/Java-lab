@@ -1,7 +1,6 @@
 import java.util.*;
 import java.util.stream.*;
 import java.time.*;
-import java.time.format.DateTimeFormatter;
 
 class Sale {
     String product;

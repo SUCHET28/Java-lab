@@ -247,24 +247,27 @@ LAB 11 uses SQLite. Its programs create database files automatically:
 | `StaffLeaveManagement.java` | `staff_leave.db` |
 | `DatabaseConnection.java` | Contains the connection helper used by database-based experiments |
 
-Before running LAB 11, place an SQLite JDBC JAR such as `sqlite-jdbc-3.x.x.jar` in `LAB 11` or another known folder.
+Download the Xerial SQLite JDBC JAR from the [official SQLite JDBC releases](https://github.com/xerial/sqlite-jdbc/releases). Download the asset named `sqlite-jdbc-<version>.jar` (not the source archive), create `LAB 11\lib`, and place the JAR there. For example:
 
 ```powershell
-cd "LAB 11"
-javac -cp "sqlite-jdbc-3.x.x.jar" -d out *.java
-java -cp "out;sqlite-jdbc-3.x.x.jar" InventoryDatabase
+New-Item -ItemType Directory -Force "D:\Java lab\LAB 11\lib"
 ```
 
-Replace `sqlite-jdbc-3.x.x.jar` with the exact JAR filename and use the JAR filename for every LAB 11 program.
+The workspace `.vscode\settings.json` references JARs in `LAB 11\lib` for the Java extension. Open `D:\Java lab` as the VS Code workspace and reload the Java project after adding the JAR.
 
-Examples:
+To compile and run `InventoryDatabase.java` in PowerShell:
 
 ```powershell
-java -cp "out;sqlite-jdbc-3.x.x.jar" LibraryManagement
-java -cp "out;sqlite-jdbc-3.x.x.jar" StaffLeaveManagement
+Set-Location "D:\Java lab\LAB 11"
+$driver = (Get-ChildItem ".\lib\sqlite-jdbc-*.jar" | Select-Object -First 1).FullName
+if (-not $driver) { throw "Put the downloaded sqlite-jdbc-<version>.jar in .\lib first." }
+New-Item -ItemType Directory -Force ".\out" | Out-Null
+javac -cp "$driver" -d ".\out" ".\InventoryDatabase.java"
+if ($LASTEXITCODE -ne 0) { throw "Compilation failed." }
+java -cp ".\out;$driver" InventoryDatabase
 ```
 
-Run the database programs from the `LAB 11` directory. If a database was not created, verify that the SQLite JDBC JAR is on the classpath.
+Run from the `LAB 11` directory so `inventory.db` is created there. SQLite creates the database on the first successful connection; the program then creates its `products` table. If `No suitable driver` appears, verify that the JAR is on the runtime classpath as shown above.
 
 ### LAB 12
 
